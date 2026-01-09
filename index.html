@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>顕在意識レベル診断</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- ヘッダー -->
+        <header class="header">
+            <h1>顕在意識レベル診断</h1>
+            <p class="subtitle">あなたの顕在意識レベルを見える化する</p>
+        </header>
+
+        <!-- メインコンテンツエリア -->
+        <main class="main-content">
+            <!-- 診断画面（1ページ完結型） -->
+            <div id="assessmentScreen" class="screen active">
+                <div class="assessment-box">
+                    <!-- 導入部分 -->
+                    <div class="intro-section">
+                        <p class="intro-text">
+                            『顕在意識の6つの力』をチェックして、<br>
+                            今のあなたの<strong>顕在意識レベル</strong>を見える化します。
+                        </p>
+                        <div class="scale-guide">
+                            <p><strong>⭐ スコアの基準：</strong></p>
+                            <ul>
+                                <li><span class="score-badge">0</span> まったくできていない</li>
+                                <li><span class="score-badge">1</span> ほとんどできていない</li>
+                                <li><span class="score-badge">2</span> たまにできる程度</li>
+                                <li><span class="score-badge">3</span> そこそこできている（普通レベル）</li>
+                                <li><span class="score-badge">4</span> かなり高いレベルでできている</li>
+                                <li><span class="score-badge">5</span> <strong>業界トップレベル</strong>（ほぼ常にできている）</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- ウォーミングアップ -->
+                    <div class="warmup-section">
+                        <h2 class="warmup-title">✨ まずは現在地と理想の確認</h2>
+                        
+                        <div class="warmup-question-block">
+                            <p class="warmup-question">① お名前と生年月日を教えてください</p>
+                            <p class="warmup-hint">姓名判断と生年月日から、あなた固有のプラス特性・マイナス特性を分析します</p>
+                            <div class="name-input-group">
+                                <input type="text" id="lastNameInput" class="text-input name-input" placeholder="姓（例：山岸）" />
+                                <input type="text" id="firstNameInput" class="text-input name-input" placeholder="名（例：太郎）" />
+                            </div>
+                            <div class="birthday-input-group">
+                                <input type="date" id="birthdayInput" class="text-input birthday-input" />
+                            </div>
+                        </div>
+
+                        <div class="warmup-question-block">
+                            <p class="warmup-question">② 今のあなたの状態を一言で表すと？</p>
+                            <p class="warmup-hint">例：モヤモヤ、停滞中、変わりたい、焦っている　など</p>
+                            <textarea id="currentStateInput" class="text-input" placeholder="現在の状態を書いてください..." rows="2"></textarea>
+                        </div>
+
+                        <div class="warmup-question-block">
+                            <p class="warmup-question">③ どのような自分になれていれば理想ですか？（具体的に）</p>
+                            <p class="warmup-hint">例：自分の感情をコントロールして冷静に判断できる人、やりたいことを即行動に移せる人、本音で生きている人　など</p>
+                            <textarea id="idealStateInput" class="text-input" placeholder="理想の状態を具体的に書いてください..." rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 質問セクション -->
+                    <div id="questionsContainer" class="questions-container">
+                        <!-- JavaScriptで動的に生成 -->
+                    </div>
+
+                    <!-- 送信ボタン -->
+                    <div class="submit-section">
+                        <button class="btn btn-primary" id="submitBtn" disabled>診断結果を見る</button>
+                        <p class="submit-note">※ すべての質問にスコアをつけてください</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 結果画面 -->
+            <div id="resultScreen" class="screen">
+                <div class="result-box">
+                    <h2 class="result-title">診断結果</h2>
+                    
+                    <!-- ウォーミングアップの回答表示 -->
+                    <div class="warmup-result-section">
+                        <div class="warmup-result-item">
+                            <p class="warmup-result-label">お名前：</p>
+                            <p class="warmup-result-text" id="nameResult"></p>
+                        </div>
+                        <div class="warmup-result-item">
+                            <p class="warmup-result-label">現在の状態：</p>
+                            <p class="warmup-result-text" id="currentStateResult"></p>
+                        </div>
+                        <div class="warmup-result-item">
+                            <p class="warmup-result-label">理想の状態：</p>
+                            <p class="warmup-result-text" id="idealStateResult"></p>
+                        </div>
+                    </div>
+
+                    <!-- 姓名判断結果 -->
+                    <div class="name-analysis-section">
+                        <h3>■ 姓名判断 × 生年月日から見るあなたの特性</h3>
+                        <div id="nameAnalysisResult" class="name-analysis-result"></div>
+                    </div>
+
+                    <!-- スコア表示 -->
+                    <div class="scores-section">
+                        <h3>■ あなたの顕在意識「六つの力」スコア</h3>
+                        <div class="chart-container" style="height: 400px;">
+                            <canvas id="radarChart"></canvas>
+                        </div>
+                        <div id="scoresDetail" class="scores-detail"></div>
+                    </div>
+
+                    <!-- タイプ表示 -->
+                    <div class="type-section">
+                        <h3>■ あなたのタイプ</h3>
+                        <div id="typeResult" class="type-result"></div>
+                    </div>
+
+                    <!-- 課題ポイント -->
+                    <div class="challenges-section">
+                        <h3>■ いま見えている「課題ポイント」</h3>
+                        <div id="challengesResult" class="challenges-result"></div>
+                    </div>
+
+                    <!-- このまま高めないとどうなるか -->
+                    <div class="risk-section">
+                        <h3>■ ⚠️ この力を高めないまま進むと起こりうる未来</h3>
+                        <div id="riskResult" class="risk-result"></div>
+                    </div>
+
+                    <!-- 姓名から見える方向性 -->
+                    <div class="direction-section">
+                        <h3>■ 🧭 あなたの姓名が示す「得意な方向性」</h3>
+                        <div id="directionResult" class="direction-result"></div>
+                    </div>
+
+                    <!-- 可能性 -->
+                    <div class="potential-section">
+                        <h3>■ 六つの力を伸ばしたときに開く「具体的な可能性」</h3>
+                        <div id="potentialResult" class="potential-result"></div>
+                    </div>
+
+                    <!-- 成長ロードマップ -->
+                    <div class="roadmap-section">
+                        <h3>■ あなたの成長ロードマップ</h3>
+                        <p class="roadmap-intro">「<span id="roadmapIdealState"></span>」を実現し、さらにその先へ進むための最適な順序</p>
+                        <div id="roadmapResult" class="roadmap-result"></div>
+                    </div>
+
+                    <button class="btn btn-secondary" id="restartBtn">もう一度診断する</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- フッター -->
+        <footer class="footer">
+            <p>© 山岸式・顕在意識六式診断</p>
+        </footer>
+    </div>
+
+    <script src="js/questions.js"></script>
+    <script src="js/nameAnalysis.js"></script>
+    <script src="js/analysis.js"></script>
+    <script src="js/roadmap.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
